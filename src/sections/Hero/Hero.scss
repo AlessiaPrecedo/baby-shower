@@ -1,0 +1,96 @@
+@use "../../styles/variables" as *;
+
+.hero {
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+
+  &__sky {
+    min-height: 100vh;
+    position: relative;
+    background:
+      radial-gradient(
+        ellipse at 50% 35%,
+        rgba(95, 70, 158, 0.35),
+        transparent 55%
+      ),
+      linear-gradient(180deg, #090611 0%, #17102f 55%, #30206b 100%);
+  }
+
+  &__moon {
+    width: clamp(220px, 40vw, 520px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+
+    position: absolute;
+    top: 8%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    background: $color-moon;
+
+    box-shadow:
+      0 0 40px rgba(213, 209, 122, 0.15),
+      0 0 100px rgba(213, 209, 122, 0.08);
+  }
+
+  &__title {
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    text-align: center;
+    z-index: 2;
+
+    span {
+      display: block;
+      font-size: clamp(0.8rem, 2vw, 1.2rem);
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: $color-bone;
+    }
+
+    h1 {
+      font-family: $font-title;
+      font-size: clamp(2rem, 6vw, 5rem);
+      font-weight: normal;
+      color: $color-bone;
+      margin-top: 1rem;
+    }
+  }
+
+  &__hill {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  &__hill-back {
+    position: absolute;
+    width: 120%;
+    height: 48%;
+    bottom: -12%;
+    left: -10%;
+
+    background: #100d1c;
+
+    border-radius: 50% 50% 0 0;
+    transform: rotate(-8deg);
+  }
+
+  &__hill-front {
+    position: absolute;
+    width: 115%;
+    height: 36%;
+    bottom: -10%;
+    left: -8%;
+
+    background: #080710;
+
+    border-radius: 50% 50% 0 0;
+    transform: rotate(5deg);
+  }
+}
