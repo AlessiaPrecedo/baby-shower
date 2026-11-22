@@ -93,4 +93,24 @@
     border-radius: 50% 50% 0 0;
     transform: rotate(5deg);
   }
+
+  &__spiral-svg {
+    position: absolute;
+    width: clamp(180px, 28vw, 320px);
+    height: auto;
+
+    left: 50%;
+    bottom: 5%;
+
+    transform: translateX(-50%);
+    overflow: visible;
+  }
+
+  &__spiral-path {
+    fill: none;
+    stroke: $color-purple;
+    stroke-width: 8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
 }
