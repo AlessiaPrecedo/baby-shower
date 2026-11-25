@@ -1,6 +1,8 @@
 @use "./variables" as *;
 
-* {
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -11,23 +13,963 @@ html {
 }
 
 body {
-  background-color: $color-night;
+  min-height: 100vh;
+  background-color: $color-black;
   color: $color-bone;
   font-family: $font-body;
-  min-height: 100vh;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
-button {
+button,
+a {
   font: inherit;
 }
 
+button {
+  cursor: pointer;
+}
+
 a {
-  text-decoration: none;
   color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
 }
 
 ::selection {
   background-color: $color-moon;
   color: $color-black;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: $color-black;
+}
+
+::-webkit-scrollbar-thumb {
+  background: $color-purple;
+  border-radius: 10px;
+}
+#root {
+  min-height: 100vh;
+}
+
+.invitation {
+  position: relative;
+  min-height: 100vh;
+  padding: 100px 22px 80px;
+  overflow: hidden;
+  isolation: isolate;
+  background: $color-black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &__scene {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  &__moon {
+    position: absolute;
+    top: 7%;
+    right: 8%;
+    width: 150px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: $color-moon;
+    opacity: 0.8;
+    box-shadow: 0 0 45px rgba($color-moon, 0.2);
+
+    &::after {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: $color-black;
+      transform: translate(22px, -12px);
+    }
+  }
+
+  &__stars {
+    position: absolute;
+    inset: 0;
+    color: $color-moon;
+
+    span {
+      position: absolute;
+      font-size: 18px;
+      opacity: 0.65;
+
+      &:nth-child(1) {
+        top: 12%;
+        left: 15%;
+      }
+      &:nth-child(2) {
+        top: 25%;
+        left: 75%;
+      }
+      &:nth-child(3) {
+        top: 38%;
+        left: 10%;
+      }
+      &:nth-child(4) {
+        top: 55%;
+        right: 12%;
+      }
+      &:nth-child(5) {
+        top: 18%;
+        left: 48%;
+      }
+      &:nth-child(6) {
+        top: 68%;
+        left: 20%;
+      }
+    }
+  }
+
+  &__hill {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 190px;
+
+    path {
+      fill: $color-purple;
+      opacity: 0.22;
+    }
+  }
+
+  &__content {
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+    position: relative;
+  }
+
+  &__frame {
+    position: relative;
+    padding: 65px 25px 55px;
+    border: 1px solid rgba($color-moon, 0.55);
+    background: rgba($color-night, 0.78);
+    backdrop-filter: blur(3px);
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba($color-moon, 0.2);
+      pointer-events: none;
+    }
+  }
+
+  &__corner {
+    position: absolute;
+    color: $color-moon;
+    font-size: 27px;
+    line-height: 1;
+
+    &--top-left {
+      top: 15px;
+      left: 15px;
+    }
+
+    &--top-right {
+      top: 15px;
+      right: 15px;
+      transform: scaleX(-1);
+    }
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 25px;
+  }
+
+  &__eyebrow {
+    color: $color-moon;
+    font-family: $font-body;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  &__icon {
+    width: 15px;
+    color: $color-moon;
+  }
+
+  &__title {
+    color: $color-bone;
+    font-family: $font-title;
+    font-size: clamp(38px, 10vw, 58px);
+    font-weight: 400;
+    line-height: 1.05;
+
+    span {
+      display: block;
+      margin-top: 12px;
+      color: $color-moon;
+      font-size: 0.48em;
+      letter-spacing: 1px;
+    }
+  }
+
+  &__divider {
+    margin: 30px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    color: $color-moon;
+
+    &::before,
+    &::after {
+      content: "";
+      width: 55px;
+      height: 1px;
+      background: rgba($color-moon, 0.5);
+    }
+
+    span {
+      font-size: 24px;
+    }
+  }
+
+  &__text {
+    max-width: 340px;
+    margin: 0 auto 18px;
+    color: rgba($color-bone, 0.85);
+    font-family: $font-body;
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  &__closing {
+    margin-top: 30px;
+    color: $color-moon;
+    font-family: $font-body;
+    font-size: 13px;
+    font-style: italic;
+    line-height: 1.8;
+  }
+
+  &__ornament {
+    display: block;
+    margin-top: 35px;
+    color: $color-moon;
+    font-size: 13px;
+    letter-spacing: 3px;
+  }
+
+  &__bottom-text {
+    display: block;
+    margin-top: 28px;
+    color: rgba($color-bone, 0.45);
+    font-family: $font-body;
+    font-size: 9px;
+    letter-spacing: 3px;
+  }
+  // ZERO
+  &__zero {
+    position: absolute;
+    top: 12%;
+    right: 5%;
+    width: 65px;
+    z-index: 3;
+    pointer-events: none;
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 0 8px rgba($color-bone, 0.25));
+    }
+  }
+
+  // MURCIÉLAGOS
+  &__bats {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  &__bat {
+    position: absolute;
+    display: block;
+    color: $color-black;
+    font-size: 24px;
+    filter: grayscale(1) brightness(0.25);
+    opacity: 0.85;
+
+    &--one {
+      top: 22%;
+    }
+
+    &--two {
+      top: 40%;
+      font-size: 18px;
+    }
+
+    &--three {
+      top: 72%;
+      right: 12%;
+    }
+  }
+  /* =========================
+   OOGIE BOOGIE
+========================= */
+
+  .invitation {
+    position: relative;
+    overflow: hidden;
+    padding-bottom: 240px;
+
+    &__oogie {
+      position: absolute;
+      bottom: 15px;
+      right: 50%;
+      transform: translateX(50%);
+      width: 170px;
+
+      pointer-events: none;
+    }
+  }
+
+  /* =========================
+   BATS
+========================= */
+
+  .invitation__bats {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .bat {
+    position: absolute;
+    display: block;
+    font-size: 28px;
+    filter: grayscale(1) brightness(0.3);
+
+    &--one {
+      top: 18%;
+      left: -60px;
+      animation: batFly 13s linear infinite;
+    }
+
+    &--two {
+      top: 38%;
+      left: -60px;
+      font-size: 20px;
+      animation: batFly 18s linear infinite 4s;
+    }
+
+    &--three {
+      top: 68%;
+      left: -60px;
+      font-size: 34px;
+      animation: batFly 15s linear infinite 7s;
+    }
+  }
+
+  @keyframes batFly {
+    0% {
+      transform: translateX(-10vw) translateY(0);
+    }
+
+    25% {
+      transform: translateX(30vw) translateY(-20px);
+    }
+
+    50% {
+      transform: translateX(60vw) translateY(12px);
+    }
+
+    75% {
+      transform: translateX(90vw) translateY(-15px);
+    }
+
+    100% {
+      transform: translateX(120vw) translateY(0);
+    }
+  }
+}
+
+@media (max-width: 380px) {
+  .invitation {
+    padding-inline: 15px;
+
+    &__frame {
+      padding-inline: 18px;
+    }
+
+    &__text {
+      font-size: 13px;
+    }
+  }
+}
+
+.intro {
+  min-height: 100svh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 2rem;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 45%,
+      rgba($color-purple, 0.65),
+      transparent 65%
+    ),
+    $color-black;
+
+  &__moon {
+    position: absolute;
+    width: 125px;
+    height: 125px;
+    top: 12%;
+    right: 12%;
+    border-radius: 50%;
+    background: $color-moon;
+    box-shadow:
+      0 0 25px rgba($color-moon, 0.35),
+      0 0 80px rgba($color-moon, 0.15);
+
+    animation: float 6s ease-in-out infinite;
+  }
+
+  &__content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 500px;
+  }
+
+  &__subtitle {
+    color: $color-moon;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    font-family: $font-title;
+    font-size: clamp(5rem, 20vw, 8rem);
+    line-height: 0.8;
+    font-weight: normal;
+    margin: 2.5rem 0;
+
+    span {
+      display: block;
+      color: $color-moon;
+    }
+  }
+
+  &__description {
+    color: $color-bone;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    margin-bottom: 2.5rem;
+  }
+
+  &__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    padding: 1rem 1.5rem;
+    border: 1px solid $color-moon;
+    color: $color-bone;
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    transition: $transition-base;
+
+    &:hover {
+      background: $color-moon;
+      color: $color-black;
+    }
+  }
+
+  &__stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    span {
+      position: absolute;
+      color: $color-moon;
+      opacity: 0.6;
+
+      &:nth-child(1) {
+        top: 20%;
+        left: 15%;
+      }
+
+      &:nth-child(2) {
+        top: 35%;
+        right: 12%;
+      }
+
+      &:nth-child(3) {
+        top: 65%;
+        left: 10%;
+      }
+
+      &:nth-child(4) {
+        bottom: 20%;
+        right: 20%;
+      }
+
+      &:nth-child(5) {
+        top: 12%;
+        left: 40%;
+      }
+    }
+  }
+
+  &__bottom-text {
+    position: absolute;
+    bottom: 2rem;
+    font-size: 0.55rem;
+    letter-spacing: 4px;
+    color: rgba($color-bone, 0.45);
+  }
+}
+.countdown {
+  position: relative;
+  padding: 5rem 1.5rem;
+  text-align: center;
+  background: linear-gradient(180deg, $color-black, $color-night, $color-black);
+
+  &__content {
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  &__eyebrow {
+    color: $color-moon;
+    font-size: 0.7rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+  }
+
+  h2 {
+    font-family: $font-title;
+    font-size: clamp(2.5rem, 10vw, 3.5rem);
+    font-weight: normal;
+    margin: 1.5rem 0 2.5rem;
+  }
+
+  &__timer {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.6rem;
+  }
+
+  &__unit {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    padding: 1rem 0.3rem;
+    border: 1px solid rgba($color-moon, 0.3);
+    background: rgba($color-purple, 0.2);
+  }
+
+  &__number {
+    font-family: $font-title;
+    font-size: clamp(2rem, 8vw, 3rem);
+    color: $color-moon;
+  }
+
+  &__label {
+    font-size: 0.65rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  &__message {
+    margin-top: 2rem;
+    font-size: 0.85rem;
+    color: rgba($color-bone, 0.7);
+  }
+}
+.event-details {
+  position: relative;
+  padding: 5rem 1.5rem;
+  text-align: center;
+  background: $color-night;
+
+  &__content {
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  &__eyebrow {
+    color: $color-moon;
+    font-size: 0.7rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+  }
+
+  h2 {
+    font-family: $font-title;
+    font-size: clamp(2.8rem, 11vw, 4rem);
+    font-weight: normal;
+    margin: 1.5rem 0;
+  }
+
+  &__ornament {
+    color: $color-moon;
+    font-size: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  &__items {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    text-align: left;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    border: 1px solid rgba($color-moon, 0.3);
+    background: rgba($color-purple, 0.2);
+
+    svg {
+      flex-shrink: 0;
+      color: $color-moon;
+    }
+
+    span {
+      display: block;
+      color: $color-moon;
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      font-size: 1rem;
+      color: $color-bone;
+    }
+  }
+
+  &__message {
+    margin-top: 2.5rem;
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: rgba($color-bone, 0.75);
+  }
+
+  &__sparkle {
+    margin-top: 2rem;
+    color: $color-moon;
+  }
+}
+.event-details {
+  position: relative;
+  padding: 5rem 1.5rem;
+  text-align: center;
+  background: $color-night;
+
+  &__content {
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  &__eyebrow {
+    color: $color-moon;
+    font-size: 0.7rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+  }
+
+  h2 {
+    font-family: $font-title;
+    font-size: clamp(2.8rem, 11vw, 4rem);
+    font-weight: normal;
+    margin: 1.5rem 0;
+  }
+
+  &__ornament {
+    color: $color-moon;
+    font-size: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  &__items {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    text-align: left;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    border: 1px solid rgba($color-moon, 0.3);
+    background: rgba($color-purple, 0.2);
+
+    svg {
+      flex-shrink: 0;
+      color: $color-moon;
+    }
+
+    span {
+      display: block;
+      color: $color-moon;
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      font-size: 1rem;
+      color: $color-bone;
+    }
+  }
+
+  &__message {
+    margin-top: 2.5rem;
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: rgba($color-bone, 0.75);
+  }
+
+  &__sparkle {
+    margin-top: 2rem;
+    color: $color-moon;
+  }
+}
+.location {
+  position: relative;
+  padding: 5rem 1.5rem;
+  text-align: center;
+  background: $color-black;
+
+  &__content {
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  &__eyebrow {
+    color: $color-moon;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  h2 {
+    font-family: $font-title;
+    font-size: clamp(2.5rem, 10vw, 3.8rem);
+    font-weight: normal;
+    margin: 1.5rem 0 2rem;
+  }
+
+  &__icon {
+    color: $color-moon;
+    margin-bottom: 1rem;
+  }
+
+  &__address {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: $color-bone;
+  }
+
+  &__message {
+    margin: 1.5rem 0 2rem;
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: rgba($color-bone, 0.7);
+  }
+
+  &__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+    padding: 1rem 1.8rem;
+    border: 1px solid $color-moon;
+    color: $color-moon;
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    transition: $transition-base;
+
+    &:hover {
+      background: $color-moon;
+      color: $color-black;
+    }
+  }
+}
+.rsvp {
+  padding: 5rem 1.5rem;
+  text-align: center;
+  background: linear-gradient(180deg, $color-night, $color-purple);
+
+  &__content {
+    max-width: 450px;
+    margin: 0 auto;
+  }
+
+  &__eyebrow {
+    color: $color-moon;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  h2 {
+    font-family: $font-title;
+    font-size: clamp(2.8rem, 11vw, 4rem);
+    font-weight: normal;
+    margin: 1.5rem 0;
+  }
+
+  &__heart {
+    color: $color-moon;
+  }
+
+  &__message {
+    margin: 1.5rem 0 2rem;
+    color: rgba($color-bone, 0.8);
+    line-height: 1.8;
+    font-size: 0.9rem;
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    gap: 0.8rem;
+
+    label {
+      color: $color-moon;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      margin-top: 0.8rem;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 1rem;
+      background: $color-black;
+      border: 1px solid rgba($color-moon, 0.4);
+      color: $color-bone;
+      font-family: $font-body;
+      font-size: 0.9rem;
+      outline: none;
+
+      &:focus {
+        border-color: $color-moon;
+      }
+    }
+
+    button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.7rem;
+      margin-top: 1.5rem;
+      padding: 1rem;
+      border: 1px solid $color-moon;
+      background: $color-moon;
+      color: $color-black;
+      font-family: $font-body;
+      font-weight: 700;
+      cursor: pointer;
+      transition: $transition-base;
+
+      &:hover {
+        background: transparent;
+        color: $color-moon;
+      }
+
+      &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+    }
+  }
+}
+.footer {
+  padding: 3.5rem 1.5rem;
+  text-align: center;
+  background: $color-black;
+  border-top: 1px solid rgba($color-moon, 0.2);
+
+  &__content {
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  &__moon {
+    color: $color-moon;
+    margin-bottom: 1.5rem;
+  }
+
+  &__title {
+    font-family: $font-title;
+    font-size: 1.8rem;
+    color: $color-bone;
+  }
+
+  &__message {
+    margin-top: 0.8rem;
+    font-size: 0.8rem;
+    color: rgba($color-bone, 0.65);
+  }
+
+  &__ornament {
+    margin: 2rem 0;
+    color: $color-moon;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    opacity: 0.7;
+  }
+
+  &__signature {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: rgba($color-bone, 0.5);
+    font-size: 0.7rem;
+
+    svg {
+      color: $color-moon;
+    }
+  }
 }
