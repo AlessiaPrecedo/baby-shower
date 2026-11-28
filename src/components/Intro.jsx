@@ -1,48 +1,80 @@
 import { motion } from "framer-motion";
-import { ArrowDown } from "lucide-react";
+
+const stars = [
+  { top: "15%", left: "12%", delay: 1.2 },
+  { top: "22%", left: "78%", delay: 2 },
+  { top: "38%", left: "88%", delay: 2.8 },
+  { top: "48%", left: "18%", delay: 3.4 },
+  { top: "68%", left: "82%", delay: 4 },
+  { top: "75%", left: "28%", delay: 4.6 },
+  { top: "32%", left: "48%", delay: 2.4 },
+  { top: "85%", left: "62%", delay: 5 },
+];
 
 function Intro() {
-  return (
-    <section className="intro">
-      <div className="intro__moon" />
+  const discoverInvitation = () => {
+    document.getElementById("invitation")?.scrollIntoView({
+      behavior: "smooth",
+    });
+  };
 
-      <div className="intro__stars">
-        <span>✦</span>
-        <span>✧</span>
-        <span>·</span>
-        <span>✦</span>
-        <span>✧</span>
+  return (
+    <section className="intro" id="intro">
+      {/* Portada */}
+      <div className="intro__background" aria-hidden="true">
+        <span className="intro__backdrop"></span>
+        <span className="intro__mist"></span>
+        <span className="intro__artwork"></span>
       </div>
 
+      {/* Estrellas */}
+      <div className="intro__stars" aria-hidden="true">
+        {stars.map((star, index) => (
+          <motion.span
+            key={index}
+            className="intro__star"
+            style={{
+              top: star.top,
+              left: star.left,
+            }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 0.8 }}
+            transition={{
+              duration: 1.8,
+              delay: star.delay,
+              ease: "easeInOut",
+            }}
+          >
+            ✦
+          </motion.span>
+        ))}
+      </div>
+
+      {/* Contenido */}
       <motion.div
         className="intro__content"
-        initial={{ opacity: 0, y: 35 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1.4, ease: "easeOut" }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 3, delay: 1 }}
       >
-        <span className="intro__subtitle">A little nightmare is coming...</span>
+        <p className="intro__subtitle">A little nightmare is coming...</p>
 
-        <h1>
-          Baby
-          <span>Shower</span>
-        </h1>
+        <h1 className="intro__title">Baby Shower</h1>
 
         <p className="intro__description">
-          Una celebración fuera de este mundo
+          Una pequeña criatura está por llegar
         </p>
 
-        <motion.a
-          href="#invitation"
+        <motion.button
           className="intro__button"
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
+          onClick={discoverInvitation}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 2, delay: 4 }}
         >
           Descubrir invitación
-          <ArrowDown size={16} />
-        </motion.a>
+        </motion.button>
       </motion.div>
-
-      <span className="intro__bottom-text">WELCOME TO OUR STRANGE WORLD</span>
     </section>
   );
 }

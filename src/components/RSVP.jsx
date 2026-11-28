@@ -9,7 +9,7 @@ function RSVP() {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    const phone = "549XXXXXXXXXX";
+    const phone = "+5491122510008";
 
     const message = `¡Hola! Soy ${name}. ${attendance} al baby shower. ¡Gracias por la invitación!`;
 
@@ -60,7 +60,7 @@ function RSVP() {
             <option>No voy a poder asistir</option>
           </select>
 
-          <button type="submit" disabled={!name.trim()}>
+          <button type="submit" available={name.trim()}>
             <MessageCircle size={18} />
             Confirmar por WhatsApp
           </button>

@@ -429,135 +429,184 @@ img {
 }
 
 .intro {
-  min-height: 100svh;
   position: relative;
+  width: 100%;
+  min-height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
-  padding: 2rem;
+  background-color: #080610;
 
-  background:
-    radial-gradient(
-      ellipse at 50% 45%,
-      rgba($color-purple, 0.65),
-      transparent 65%
-    ),
-    $color-black;
-
-  &__moon {
+  // Portada
+  &__background {
     position: absolute;
-    width: 125px;
-    height: 125px;
-    top: 12%;
-    right: 12%;
-    border-radius: 50%;
-    background: $color-moon;
-    box-shadow:
-      0 0 25px rgba($color-moon, 0.35),
-      0 0 80px rgba($color-moon, 0.15);
-
-    animation: float 6s ease-in-out infinite;
+    inset: 0;
+    z-index: 0;
   }
 
-  &__content {
-    position: relative;
-    z-index: 2;
-    text-align: center;
-    max-width: 500px;
+  &__backdrop,
+  &__mist,
+  &__artwork {
+    position: absolute;
+    inset: 0;
+    background-image: url("/intro.png");
+    background-position: center;
+    background-repeat: no-repeat;
   }
 
-  &__subtitle {
-    color: $color-moon;
-    font-size: 0.7rem;
-    letter-spacing: 3px;
-    text-transform: uppercase;
+  &__backdrop {
+    display: none;
   }
 
-  h1 {
-    font-family: $font-title;
-    font-size: clamp(5rem, 20vw, 8rem);
-    line-height: 0.8;
-    font-weight: normal;
-    margin: 2.5rem 0;
+  &__mist {
+    display: none;
+  }
 
-    span {
+  &__artwork {
+    background-size: cover;
+  }
+
+  @media (min-width: 768px) {
+    &__backdrop {
       display: block;
-      color: $color-moon;
+      inset: -32px;
+      background-size: cover;
+      filter: blur(34px) brightness(0.32) saturate(0.65);
+      opacity: 0.9;
+      transform: scale(1.05);
+    }
+
+    &__mist {
+      display: block;
+      inset: -10%;
+      background:
+        radial-gradient(ellipse at 18% 45%, rgba(66, 54, 69, 0.48), transparent 56%),
+        radial-gradient(ellipse at 78% 58%, rgba(47, 39, 57, 0.6), transparent 58%),
+        radial-gradient(ellipse at 50% 8%, rgba(47, 40, 50, 0.38), transparent 60%);
+      filter: blur(38px);
+      opacity: 0.85;
+    }
+
+    &__artwork {
+      background-size: contain;
+      mask-image: radial-gradient(
+        ellipse 22% 62% at center,
+        #000 34%,
+        rgba(0, 0, 0, 0.82) 48%,
+        rgba(0, 0, 0, 0.4) 64%,
+        rgba(0, 0, 0, 0.08) 78%,
+        transparent 88%
+      );
+      -webkit-mask-image: radial-gradient(
+        ellipse 22% 62% at center,
+        #000 34%,
+        rgba(0, 0, 0, 0.82) 48%,
+        rgba(0, 0, 0, 0.4) 64%,
+        rgba(0, 0, 0, 0.08) 78%,
+        transparent 88%
+      );
     }
   }
 
-  &__description {
-    color: $color-bone;
-    font-size: 0.9rem;
-    letter-spacing: 2px;
-    margin-bottom: 2.5rem;
-  }
-
-  &__button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.8rem;
-    padding: 1rem 1.5rem;
-    border: 1px solid $color-moon;
-    color: $color-bone;
-    text-decoration: none;
-    font-size: 0.8rem;
-    letter-spacing: 1px;
-    transition: $transition-base;
-
-    &:hover {
-      background: $color-moon;
-      color: $color-black;
-    }
-  }
+  /* Estrellas */
 
   &__stars {
     position: absolute;
     inset: 0;
     pointer-events: none;
+    z-index: 1;
+  }
 
-    span {
-      position: absolute;
-      color: $color-moon;
-      opacity: 0.6;
+  &__star {
+    position: absolute;
+    color: $color-moon;
+    font-size: clamp(10px, 2vw, 18px);
+    text-shadow: 0 0 8px rgba(213, 209, 122, 0.5);
+  }
 
-      &:nth-child(1) {
-        top: 20%;
-        left: 15%;
-      }
+  /* Texto */
 
-      &:nth-child(2) {
-        top: 35%;
-        right: 12%;
-      }
+  &__content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 30px 22px;
+    text-align: center;
+  }
 
-      &:nth-child(3) {
-        top: 65%;
-        left: 10%;
-      }
+  &__subtitle {
+    color: $color-moon;
+    font-family: $font-body;
+    font-size: clamp(0.7rem, 2vw, 0.9rem);
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+  }
 
-      &:nth-child(4) {
-        bottom: 20%;
-        right: 20%;
-      }
+  &__title {
+    color: $color-bone;
+    font-family: $font-title;
+    font-size: clamp(3rem, 10vw, 6rem);
+    line-height: 1.1;
+    margin: 0;
+    text-shadow: 0 0 20px rgba(8, 6, 16, 0.5);
+  }
 
-      &:nth-child(5) {
-        top: 12%;
-        left: 40%;
-      }
+  &__description {
+    color: $color-bone;
+    font-family: $font-body;
+    font-size: clamp(0.85rem, 2vw, 1rem);
+    margin-top: 20px;
+    text-shadow: 0 2px 10px #080610;
+  }
+
+  /* Botón */
+
+  &__button {
+    margin-top: 35px;
+    padding: 14px 26px;
+    border: 1px solid rgba($color-moon, 0.65);
+    border-radius: 30px;
+    background: rgba($color-black, 0.45);
+    color: $color-bone;
+    font-family: $font-body;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+    transition: $transition-base;
+
+    &:hover {
+      background: rgba($color-purple, 0.8);
+      border-color: $color-moon;
+      transform: translateY(-2px);
     }
   }
+}
 
-  &__bottom-text {
-    position: absolute;
-    bottom: 2rem;
-    font-size: 0.55rem;
-    letter-spacing: 4px;
-    color: rgba($color-bone, 0.45);
+/* Mobile */
+
+@media (max-width: 480px) {
+  .intro {
+    &__content {
+      padding: 24px;
+    }
+
+    &__subtitle {
+      letter-spacing: 2px;
+    }
+
+    &__title {
+      font-size: clamp(3rem, 15vw, 4.5rem);
+    }
+
+    &__button {
+      padding: 13px 22px;
+    }
   }
 }
+
 .countdown {
   position: relative;
   padding: 5rem 1.5rem;
@@ -971,5 +1020,56 @@ img {
     svg {
       color: $color-moon;
     }
+  }
+}
+
+.music-player {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+
+  &__toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 16px;
+    border: 1px solid rgba($color-moon, 0.65);
+    border-radius: 30px;
+    background: rgba($color-night, 0.96);
+    color: $color-bone;
+    box-shadow: 0 4px 18px rgba($color-black, 0.5);
+    backdrop-filter: blur(8px);
+    transition: $transition-base;
+    font-size: 0.8rem;
+    letter-spacing: 0.4px;
+
+    &:hover {
+      border-color: $color-moon;
+      background: $color-purple;
+    }
+  }
+
+  &__error {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 10px);
+    width: max-content;
+    max-width: min(320px, calc(100vw - 28px));
+    padding: 10px 12px;
+    border: 1px solid rgba($color-moon, 0.4);
+    background: rgba($color-night, 0.96);
+    color: $color-bone;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .music-player {
+    right: 14px;
+    bottom: 14px;
   }
 }

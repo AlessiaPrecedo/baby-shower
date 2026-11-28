@@ -5,6 +5,7 @@ import EventDetails from "./components/EventDetails";
 import Location from "./components/Location";
 import RSVP from "./components/RSVP";
 import Footer from "./components/Footer";
+import MusicPlayer from "./components/MusicPlayer";
 
 function App() {
   return (
@@ -16,6 +17,7 @@ function App() {
       <Location />
       <RSVP />
       <Footer />
+      <MusicPlayer />
     </main>
   );
 }
