@@ -57,7 +57,7 @@ function Intro() {
         animate={{ opacity: 1 }}
         transition={{ duration: 3, delay: 1 }}
       >
-        <p className="intro__subtitle">A little nightmare is coming...</p>
+        <p className="intro__subtitle">Se acerca una pequeña pesadilla...</p>
 
         <h1 className="intro__title">Baby Shower</h1>
 

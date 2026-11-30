@@ -27,7 +27,7 @@ function RSVP() {
         viewport={{ once: true }}
         transition={{ duration: 0.8 }}
       >
-        <span className="rsvp__eyebrow">We are waiting for you</span>
+        <span className="rsvp__eyebrow">Te estamos esperando</span>
 
         <h2>¿Venís a celebrar?</h2>
 

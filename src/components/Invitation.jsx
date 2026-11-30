@@ -29,24 +29,6 @@ function Invitation() {
         <span className="bat bat--three">🦇</span>
       </div>
 
-      {/* Zero creado con CSS */}
-      <div className="zero" aria-hidden="true">
-        <div className="zero__body">
-          <div className="zero__ears">
-            <span />
-            <span />
-          </div>
-
-          <div className="zero__eyes">
-            <span />
-            <span />
-          </div>
-
-          <div className="zero__nose" />
-        </div>
-
-        <div className="zero__tail" />
-      </div>
       {/* Oogie Boogie */}
       <div className="invitation__oogie" aria-hidden="true">
         <img src="/assets/Oogie-boogie.png" alt="" />
@@ -75,8 +57,8 @@ function Invitation() {
           </div>
 
           <h2 className="invitation__title">
-            You're invited
-            <span>to a strange celebration</span>
+            Estas invitado
+            <span>a una celebración extraña</span>
           </h2>
 
           <div className="invitation__divider">
@@ -100,7 +82,7 @@ function Invitation() {
         </div>
 
         <span className="invitation__bottom-text">
-          SOMETHING WONDERFUL IS COMING
+          ALGO MARAVILLOSO ESTÁ POR LLEGAR
         </span>
       </motion.div>
     </section>

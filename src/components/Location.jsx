@@ -15,7 +15,7 @@ function Location() {
         viewport={{ once: true }}
         transition={{ duration: 0.8 }}
       >
-        <span className="location__eyebrow">Where the magic happens</span>
+        <span className="location__eyebrow">Donde ocurre la magia</span>
 
         <h2>¿Dónde nos encontramos?</h2>
 
