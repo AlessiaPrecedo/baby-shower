@@ -29,10 +29,6 @@ function Invitation() {
         <span className="bat bat--three">🦇</span>
       </div>
 
-      {/* Oogie Boogie */}
-      <div className="invitation__oogie" aria-hidden="true">
-        <img src="/assets/Oogie-boogie.png" alt="" />
-      </div>
       <motion.div
         className="invitation__content"
         initial={{ opacity: 0, y: 35 }}
